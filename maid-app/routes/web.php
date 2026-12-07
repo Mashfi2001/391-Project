@@ -14,11 +14,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 
     Route::middleware('role:customer')->prefix('customer')->name('customer.')->group(function () {
-        Route::view('dashboard', 'pages.customer.dashboard')->name('dashboard');
+        Route::livewire('dashboard', 'pages::customer.dashboard')->name('dashboard');
     });
 
     Route::middleware('role:maid')->prefix('maid')->name('maid.')->group(function () {
-        Route::view('dashboard', 'pages.maid.dashboard')->name('dashboard');
+        Route::livewire('dashboard', 'pages::maid.dashboard')->name('dashboard');
     });
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
