@@ -49,4 +49,24 @@ trait ProfileValidationRules
                 : Rule::unique(User::class)->ignore($userId),
         ];
     }
+
+    /**
+     * Get the validation rules used to validate user phone numbers.
+     *
+     * @return array<int, Unique|ValidationRule|array<mixed>|string>
+     */
+    protected function phoneRules(): array
+    {
+        return ['required', 'string', 'max:20'];
+    }
+
+    /**
+     * Get the validation rules used to validate registration roles.
+     *
+     * @return array<int, Unique|ValidationRule|array<mixed>|string>
+     */
+    protected function roleRules(): array
+    {
+        return ['required', 'string', Rule::in(['customer', 'maid'])];
+    }
 }

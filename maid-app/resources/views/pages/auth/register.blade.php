@@ -7,10 +7,10 @@
 
         <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
             @csrf
-            <!-- Name -->
+            <!-- Full Name -->
             <flux:input
                 name="name"
-                :label="__('Name')"
+                :label="__('Full name')"
                 :value="old('name')"
                 type="text"
                 required
@@ -29,6 +29,27 @@
                 autocomplete="email"
                 placeholder="email@example.com"
             />
+
+            <!-- Phone Number -->
+            <flux:input
+                name="phone"
+                :label="__('Phone number')"
+                :value="old('phone')"
+                type="tel"
+                required
+                autocomplete="tel"
+                :placeholder="__('Phone number')"
+            />
+
+            <!-- Role -->
+            <flux:select name="role" :label="__('Register as')" required>
+                <flux:select.option value="customer" :selected="old('role', 'customer') === 'customer'">
+                    {{ __('Customer (Looking for help)') }}
+                </flux:select.option>
+                <flux:select.option value="maid" :selected="old('role') === 'maid'">
+                    {{ __('Maid / Service Provider') }}
+                </flux:select.option>
+            </flux:select>
 
             <!-- Password -->
             <flux:input
