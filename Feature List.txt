@@ -1,0 +1,27 @@
+The maid web app will have three separate panels with different features for the admin, customer, and service provider (maids). The app is meant for customers who seek help with their everyday chores, such as cleaning floors, the kitchen, the washroom, sofas, dishes, kitchen prep, doing laundry, etc. Customers can select options for the service they want and provide a price offer for the tasks. A service provider (maid) can choose the customer they prefer (based on location, price offer, and time period). Both the customer and the maid can decide the price using the webapp. They can use the chatbox to communicate about the amount of work, for example, how big the room is that is requested for cleaning. The customer's location will only be visible to the maid after they have accepted the offer. Both the maid and the customer have to share their location during the time of the maid arriving at the location and doing their tasks. 
+
+As the time span for completion of the project is small. I'm not sure I'll be able to complete the reporting or confirming part of the web app. This is basically that both the maid and the customer have to mark the tasks as finished. If not, both will have to show evidence or submit a report that will be reviewed by the admin, who will decide on that. I found this to be the most critical part of the web app and one of the main reasons I’ve not fully committed to doing the actual work offered to me by a Canadian farm.
+
+Feature list:
+
+Customer:
+1. Select tasks, make an offer, and haggle the price.
+2. Approve service provider arrival at location.
+3. Mark tasks as done.
+4. Payment. 
+5. Review for the service provider.
+
+Maid:
+1. Select a customer and haggle the price.
+2. Confirm reaching the location.
+3. Approve tasks as done.
+
+Both customer and maid:
+1. Chatbox.
+2. Price haggling and confirmation interface.
+3. Report form (not yet sure).
+
+Admin:
+1. Report review. (still not sure about the actions that admin can take against the user or maid).
+2. History of users and customers.
+
