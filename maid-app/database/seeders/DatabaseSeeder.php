@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
                 'name' => 'Admin',
                 'full_name' => 'Admin',
                 'role' => 'admin',
-                'password' => 'password',
+                'password' => env('ADMIN_PASSWORD', 'password'),
             ],
         );
 

@@ -1,0 +1,43 @@
+# Render Blueprint: one free web service + one free Postgres database.
+services:
+  - type: web
+    name: maid-app
+    runtime: docker
+    plan: free
+    branch: master
+    dockerfilePath: ./maid-app/Dockerfile
+    dockerContext: ./maid-app
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Maid App
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false          # paste the output of: php artisan key:generate --show
+      - key: APP_URL
+        sync: false          # e.g. https://maid-app.onrender.com
+      - key: ADMIN_PASSWORD
+        sync: false          # password for admin@example.com
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: maid-app-db
+          property: connectionString
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: REPORT_PHOTOS_DISK
+        value: public
+
+databases:
+  - name: maid-app-db
+    plan: free
