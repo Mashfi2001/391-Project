@@ -43,10 +43,10 @@
 
             <!-- Role -->
             <flux:select name="role" :label="__('Register as')" required>
-                <flux:select.option value="customer" :selected="old('role', 'customer') === 'customer'">
+                <flux:select.option value="customer" :selected="old('role', request('role', 'customer')) !== 'maid'">
                     {{ __('Customer (Looking for help)') }}
                 </flux:select.option>
-                <flux:select.option value="maid" :selected="old('role') === 'maid'">
+                <flux:select.option value="maid" :selected="old('role', request('role')) === 'maid'">
                     {{ __('Maid / Service Provider') }}
                 </flux:select.option>
             </flux:select>

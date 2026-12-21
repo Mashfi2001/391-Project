@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
@@ -16,6 +17,10 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'scheduled_for',
     'status',
     'total_price',
+    'start_otp',
+    'started_at',
+    'completion_otp',
+    'completed_at',
 ])]
 class Booking extends Model
 {
@@ -24,6 +29,8 @@ class Booking extends Model
         return [
             'scheduled_for' => 'datetime',
             'total_price' => 'decimal:2',
+            'started_at' => 'datetime',
+            'completed_at' => 'datetime',
         ];
     }
 
@@ -40,6 +47,13 @@ class Booking extends Model
     public function service(): BelongsTo
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function services(): BelongsToMany
+    {
+        return $this->belongsToMany(Service::class)
+            ->withPivot(['quantity', 'unit_price'])
+            ->withTimestamps();
     }
 
     public function address(): BelongsTo
@@ -66,5 +80,26 @@ class Booking extends Model
     {
         return $this->hasOne(Review::class);
     }
-}
 
+    public function messages(): HasMany
+    {
+        return $this->hasMany(Message::class);
+    }
+
+    public function reports(): HasMany
+    {
+        return $this->hasMany(Report::class);
+    }
+
+    /**
+     * Whether the given user is the customer or the assigned maid of this booking.
+     */
+    public function involves(User $user): bool
+    {
+        if ($this->customer_id === $user->id) {
+            return true;
+        }
+
+        return $this->maid_id !== null && $this->maid?->user_id === $user->id;
+    }
+}

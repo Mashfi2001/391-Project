@@ -16,6 +16,13 @@ return [
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
+    | Disk used for report evidence photos. Keep 'public' for local/shared
+    | hosting, or point it at an S3-compatible disk (e.g. Cloudflare R2).
+    */
+
+    'report_photos_disk' => env('REPORT_PHOTOS_DISK', 'public'),
+
+    /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------

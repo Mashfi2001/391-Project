@@ -22,7 +22,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::view('dashboard', 'pages.admin.dashboard')->name('dashboard');
+        Route::livewire('dashboard', 'pages::admin.dashboard')->name('dashboard');
     });
 });
 
