@@ -1,4 +1,3 @@
-# Render Blueprint: one free web service + one free Postgres database.
 services:
   - type: web
     name: maid-app
@@ -16,11 +15,11 @@ services:
       - key: APP_DEBUG
         value: "false"
       - key: APP_KEY
-        sync: false          # paste the output of: php artisan key:generate --show
+        sync: false
       - key: APP_URL
-        sync: false          # e.g. https://maid-app.onrender.com
+        sync: false
       - key: ADMIN_PASSWORD
-        sync: false          # password for admin@example.com
+        sync: false
       - key: DB_CONNECTION
         value: pgsql
       - key: DB_URL

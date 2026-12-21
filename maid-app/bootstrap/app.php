@@ -13,7 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Render sits in front of the app as a proxy; trust it so links use https.
         $middleware->trustProxies(at: '*');
 
         $middleware->alias([
